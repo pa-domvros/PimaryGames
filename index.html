@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Easy Games for Pripary School</title>
+<meta name="description" content="Vibrant, collapsible quick-reference of 10 games like Simon Says for classroom and home." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#0f1021;
+    --white:#ffffff;
+    --pink:#ff2e63;
+    --blue:#00d1ff;
+    --lime:#a2ff00;
+    --purple:#7a3cff;
+    --orange:#ff9f1c;
+    --yellow:#ffd60a;
+    --bg1:#0a0a12;
+    --card:#111226ee;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    color:var(--white);
+    font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 15% 10%, var(--pink), transparent 60%),
+                radial-gradient(1000px 600px at 85% 15%, var(--blue), transparent 60%),
+                radial-gradient(1200px 800px at 10% 90%, var(--lime), transparent 60%),
+                linear-gradient(135deg, #1a0933, #051937, #00224e);
+    background-attachment: fixed;
+    overflow-x:hidden;
+  }
+  a{color:var(--yellow);}
+  header.hero{
+    text-align:center; padding: clamp(16px, 2.5vw, 28px);
+  }
+  .title{
+    font-family:'Nunito', 'Poppins', sans-serif;
+    font-weight:900; text-transform:uppercase;
+    font-size: clamp(30px, 5vw, 60px);
+    letter-spacing:.6px;
+    background: conic-gradient(from 120deg, var(--yellow), var(--pink), var(--purple), var(--blue), var(--lime), var(--orange), var(--yellow));
+    -webkit-background-clip:text; background-clip:text; color: transparent;
+    text-shadow: 0 6px 20px rgba(255,255,255,.25);
+    margin: 4px 0 10px;
+  }
+  .subtitle{opacity:.95; font-size: clamp(14px, 2.2vw, 20px); margin-bottom: 8px;}
+  .credit{
+    margin-top: 6px; font-size: 14px; opacity:.85;
+    background: rgba(0,0,0,.35);
+    display:inline-block; padding:6px 10px; border-radius: 999px;
+    border:1px solid rgba(255,255,255,.15); backdrop-filter: blur(6px);
+  }
+  main{max-width:1100px; margin:0 auto; padding: clamp(14px, 3vw, 36px); display:grid; grid-template-columns: 1fr; gap: 16px;}
+  @media(min-width: 980px){ main{ grid-template-columns: 0.74fr 0.26fr; } }
+  .panel{
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 22px;
+    padding: clamp(14px, 2.4vw, 22px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+    backdrop-filter: blur(8px);
+  }
+  .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-weight:800; letter-spacing:.3px;
+    padding:12px 18px; border-radius: 14px;
+    transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+    background: linear-gradient(180deg, var(--yellow), #ffb700);
+    color:#1a1400;
+    box-shadow: 0 10px 20px rgba(0,0,0,.35), inset 0 -2px 0 rgba(0,0,0,.25);
+  }
+  .btn.secondary{ background: linear-gradient(180deg, var(--blue), #00a2d6); color:#001018;}
+  .btn.pink{ background: linear-gradient(180deg, var(--pink), #ff1750); color:white;}
+  .btn.lime{ background: linear-gradient(180deg, var(--lime), #7ad100); color:#001500;}
+  .search input{
+    width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:#0f1224; color:#fff; font-weight:600;
+  }
+  details{
+    border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05);
+    border-radius: 16px; padding: 12px 12px;
+  }
+  details + details{ margin-top: 10px; }
+  summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; font-weight:800; }
+  summary::-webkit-details-marker{ display:none; }
+  .badge{
+    display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:999px;
+    background: linear-gradient(180deg, var(--purple), var(--blue)); font-weight:900;
+  }
+  .game-body{ padding: 10px 4px 4px 38px; line-height:1.55; font-weight:600; }
+  .toc{ position: sticky; top: 18px; align-self:start; }
+  .toc a{ display:block; padding:8px 10px; border-radius: 12px; text-decoration:none; margin:6px 0; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); font-weight:700; }
+  .toc a:hover{ filter: brightness(1.1); }
+  .small{ font-size: 12px; opacity:.85; }
+  footer{ text-align:center; padding:24px 10px; opacity:.9; font-weight:600; }
+  @media (max-width: 480px){
+    main{ grid-template-columns: 1fr; }
+    .toc{ position: static; }
+  }
+
+
+  @media print{
+    @page{ size: A4; margin: 18mm 16mm; }
+    *{ box-shadow:none !important; text-shadow:none !important; }
+    body{
+      background: #ffffff !important; color:#000 !important;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    header.hero, .panel, .toc, details{
+      background: #ffffff !important;
+      border: none !important;
+      backdrop-filter: none !important;
+    }
+    header.hero{ text-align:left; padding:0; margin-bottom:8mm; }
+    .title{ color:#000 !important; text-shadow:none !important; background:none !important; font-size: 22pt !important; }
+    .subtitle, .credit{ color:#000 !important; background:none !important; border:none !important; padding:0; }
+    main{ display:block; max-width:none; padding:0; }
+    .toc{ display:none !important; }
+    .controls, .btn{ display:none !important; }
+    footer{ color:#000 !important; opacity:1; padding-top:10mm; }
+    /* Make collapsibles fully visible: show summary as heading, content as body */
+    details{ page-break-inside: avoid; margin: 0 0 6mm 0; }
+    summary{ font-weight:700; font-size: 12pt; color:#000 !important; }
+    .game-body{ padding: 2mm 0 0 0; color:#000 !important; font-size: 11pt; }
+    /* Open all details for print */
+    details:not([open]) > summary::after{ content:""; }
+  }
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="title">10 Easy Games for Primary School🎲</div>
+  <div class="subtitle">For quick classroom use.</div>
+  <div class="credit">Created by Panagiotis Domvros, English & Drama Teacher.</div>
+</header>
+<main>
+<section class="panel">
+<div class="controls" style="margin-bottom:10px"><button class="btn" id="expandAll">➕ Expand All</button><button class="btn secondary" id="collapseAll">➖ Collapse All</button><button class="btn pink" onclick="window.print()">🖨️ Print</button></div>
+<details id="do-this-do-that" data-title="Do This, Do That Very similar to Simon Says, with &#x27;do this&#x27; / &#x27;do that&#x27; rules." data-body="Do This, Do That follows almost the same rules as Simon Says. The person who is “on” calls out action commands beginning with either “do this” or “do that”. If the caller begins with “do this”, everyone must follow the action. If the caller begins with “do that”, everyone must freeze and not follow the action; anyone who does is out. Brilliant for attention and careful listening.">
+  <summary><span class="badge">1</span> <span style="font-size:22px">🗣️</span> Do This, Do That — <span class="small">Very similar to Simon Says, with &#x27;do this&#x27; / &#x27;do that&#x27; rules.</span></summary>
+  <div class="game-body">Do This, Do That follows almost the same rules as Simon Says. The person who is “on” calls out action commands beginning with either “do this” or “do that”. If the caller begins with “do this”, everyone must follow the action. If the caller begins with “do that”, everyone must freeze and not follow the action; anyone who does is out. Brilliant for attention and careful listening.</div>
+</details>
+<details id="in-the-river-on-the-bank" data-title="In the River, On the Bank A quick opposite-response game with a marked &#x27;river&#x27; area." data-body="Mark out a ‘river’ (rope or tape works). Have children stand on the bank outside the river. They must do the opposite of the prompt: if you say “on the bank” they jump into the river; if you say “in the river” they hop back onto the bank. Simple but it strengthens working memory and rule processing.">
+  <summary><span class="badge">2</span> <span style="font-size:22px">🌊</span> In the River, On the Bank — <span class="small">A quick opposite-response game with a marked &#x27;river&#x27; area.</span></summary>
+  <div class="game-body">Mark out a ‘river’ (rope or tape works). Have children stand on the bank outside the river. They must do the opposite of the prompt: if you say “on the bank” they jump into the river; if you say “in the river” they hop back onto the bank. Simple but it strengthens working memory and rule processing.</div>
+</details>
+<details id="follow-the-leader" data-title="Follow the Leader Movement game: copy the leader’s actions." data-body="The leader moves and performs any actions they can think of; everyone follows and copies. It’s great on the carpet, in a queue, or—best of all—moving around the space with everyone trailing behind the leader.">
+  <summary><span class="badge">3</span> <span style="font-size:22px">🧭</span> Follow the Leader — <span class="small">Movement game: copy the leader’s actions.</span></summary>
+  <div class="game-body">The leader moves and performs any actions they can think of; everyone follows and copies. It’s great on the carpet, in a queue, or—best of all—moving around the space with everyone trailing behind the leader.</div>
+</details>
+<details id="follow-the-sequence" data-title="Follow the Sequence Copy a sequence of actions in the correct order." data-body="The leader performs a short sequence of actions; the group must copy them all in the same order. Anyone who gets the order wrong is out. Adjust the number of actions to the age group—start with two or three for younger children.">
+  <summary><span class="badge">4</span> <span style="font-size:22px">🔢</span> Follow the Sequence — <span class="small">Copy a sequence of actions in the correct order.</span></summary>
+  <div class="game-body">The leader performs a short sequence of actions; the group must copy them all in the same order. Anyone who gets the order wrong is out. Adjust the number of actions to the age group—start with two or three for younger children.</div>
+</details>
+<details id="telephone" data-title="The Telephone Game Listening and memory game with whispered phrases." data-body="Children sit in a circle or stand in a line. The first person thinks of a small phrase and whispers it to the next person, and so on. The last person says the message aloud—usually with hilarious distortion—and the first confirms the original phrase. Perfect for transitions and waiting times.">
+  <summary><span class="badge">5</span> <span style="font-size:22px">☎️</span> The Telephone Game — <span class="small">Listening and memory game with whispered phrases.</span></summary>
+  <div class="game-body">Children sit in a circle or stand in a line. The first person thinks of a small phrase and whispers it to the next person, and so on. The last person says the message aloud—usually with hilarious distortion—and the first confirms the original phrase. Perfect for transitions and waiting times.</div>
+</details>
+<details id="clapping-patterns" data-title="Clapping Patterns Use clapping rhythms with Simon Says rules." data-body="Play using clapping rhythms instead of regular actions. The caller starts by saying “Simon says…” and claps a simple rhythm to copy. Sometimes they must clap without saying “Simon says”; anyone who follows then is out. Great for concentration and auditory perception.">
+  <summary><span class="badge">6</span> <span style="font-size:22px">👏</span> Clapping Patterns — <span class="small">Use clapping rhythms with Simon Says rules.</span></summary>
+  <div class="game-body">Play using clapping rhythms instead of regular actions. The caller starts by saying “Simon says…” and claps a simple rhythm to copy. Sometimes they must clap without saying “Simon says”; anyone who follows then is out. Great for concentration and auditory perception.</div>
+</details>
+<details id="categories" data-title="Categories Game Go round adding words to a category—no repeats!" data-body="Pick a category (e.g., animals, fruit, transport). Go around the circle or along the line, each child adding one fitting word. No repeats allowed! Excellent for vocabulary, attention, and turn-taking while waiting in line.">
+  <summary><span class="badge">7</span> <span style="font-size:22px">🧠</span> Categories Game — <span class="small">Go round adding words to a category—no repeats!</span></summary>
+  <div class="game-body">Pick a category (e.g., animals, fruit, transport). Go around the circle or along the line, each child adding one fitting word. No repeats allowed! Excellent for vocabulary, attention, and turn-taking while waiting in line.</div>
+</details>
+<details id="copycat" data-title="Copycat Guess who the secret leader is while everyone copies." data-body="Children sit in a circle. One child (the guesser) waits outside while a leader is chosen. The leader begins small actions for everyone to copy while the guesser tries to identify the leader. If correct, the leader becomes the next guesser and a new leader is chosen.">
+  <summary><span class="badge">8</span> <span style="font-size:22px">🐱</span> Copycat — <span class="small">Guess who the secret leader is while everyone copies.</span></summary>
+  <div class="game-body">Children sit in a circle. One child (the guesser) waits outside while a leader is chosen. The leader begins small actions for everyone to copy while the guesser tries to identify the leader. If correct, the leader becomes the next guesser and a new leader is chosen.</div>
+</details>
+<details id="silent-simon-says" data-title="Silent Simon Says All actions are demonstrated silently—no calling out." data-body="Play as usual, but demonstrate actions silently. For example, call “Simon says” and show ‘folding arms’. At other times show actions without saying “Simon says”. Anyone who copies without the phrase is out. Strong focus on watching carefully.">
+  <summary><span class="badge">9</span> <span style="font-size:22px">🤫</span> Silent Simon Says — <span class="small">All actions are demonstrated silently—no calling out.</span></summary>
+  <div class="game-body">Play as usual, but demonstrate actions silently. For example, call “Simon says” and show ‘folding arms’. At other times show actions without saying “Simon says”. Anyone who copies without the phrase is out. Strong focus on watching carefully.</div>
+</details>
+<details id="i-spy" data-title="I Spy with My Little Eye Descriptive guessing game for listening and thinking." data-body="Choose an item in the room and describe it for others to guess. Example: “I spy with my little eye something that switches on and off and helps me see in the dark.” It’s brilliant for developing listening, thinking, and focus.">
+  <summary><span class="badge">10</span> <span style="font-size:22px">👀</span> I Spy with My Little Eye — <span class="small">Descriptive guessing game for listening and thinking.</span></summary>
+  <div class="game-body">Choose an item in the room and describe it for others to guess. Example: “I spy with my little eye something that switches on and off and helps me see in the dark.” It’s brilliant for developing listening, thinking, and focus.</div>
+</details>
+</section>
+<aside class="panel toc">
+<strong>Quick Links</strong>
+<a href="#do-this-do-that">🗣️ Do This, Do That</a>
+<a href="#in-the-river-on-the-bank">🌊 In the River, On the Bank</a>
+<a href="#follow-the-leader">🧭 Follow the Leader</a>
+<a href="#follow-the-sequence">🔢 Follow the Sequence</a>
+<a href="#telephone">☎️ The Telephone Game</a>
+<a href="#clapping-patterns">👏 Clapping Patterns</a>
+<a href="#categories">🧠 Categories Game</a>
+<a href="#copycat">🐱 Copycat</a>
+<a href="#silent-simon-says">🤫 Silent Simon Says</a>
+<a href="#i-spy">👀 I Spy with My Little Eye</a>
+<div style="margin-top:10px" class="small">Tip: Use the search box to filter by title or description.</div>
+</aside>
+</main>
+<footer>✨✍️ Devised by <strong>Panagiotis Domvros</strong>, English and Drama Teacher, All Rights Reserved ✍️✨</footer>
+<script>
+
+    // Expand/Collapse All
+  document.getElementById('expandAll')?.addEventListener('click', ()=>{
+    document.querySelectorAll('details').forEach(d => d.open = true);
+  });
+  document.getElementById('collapseAll')?.addEventListener('click', ()=>{
+    document.querySelectorAll('details').forEach(d => d.open = false);
+  });
+
+  // Smooth scroll for TOC
+  document.querySelectorAll('.toc a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      el?.scrollIntoView({behavior:'smooth', block:'start'});
+      el?.setAttribute('open','true');
+    });
+  });
+
+
+  // Open all details just before printing; restore after
+  let _openedBeforePrint = [];
+  function _openAllDetails(){
+    _openedBeforePrint = [];
+    document.querySelectorAll('details').forEach(d => {
+      if (!d.open){ _openedBeforePrint.push(d); d.open = true; }
+    });
+  }
+  function _restoreDetails(){
+    _openedBeforePrint.forEach(d => d.open = false);
+    _openedBeforePrint = [];
+  }
+  if (window.matchMedia){
+    const mq = window.matchMedia('print');
+    mq.addEventListener?.('change', (e)=>{
+      if (e.matches){ _openAllDetails(); } else { _restoreDetails(); }
+    });
+  }
+  window.addEventListener('beforeprint', _openAllDetails);
+  window.addEventListener('afterprint', _restoreDetails);
+
+</script>
+</body></html>
